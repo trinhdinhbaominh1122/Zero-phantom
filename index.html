@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>ZERO CLIENT</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+:root{--bg:#08090b;--panel:#101216;--panel2:#0c0e12;--line:#30343b;--muted:#858991;--white:#f2f2f2;--cyan:#59d7f3;--green:#24d887;--red:#ff5d70;--gold:#c9a75c;--blue:#4fc8ed;--purple:#9d82ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#121a26 0,#08090b 45%);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.brandfont,h1,h2,h3,.bigtime,.brand{font-family:Rajdhani,Arial,sans-serif;font-weight:700;letter-spacing:.04em}
+.top{position:sticky;top:0;z-index:5;background:#090a0cee;border-bottom:1px solid #24272d;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:25px;letter-spacing:.08em}.top-actions{display:flex;gap:8px}.topbtn{background:#14161b;color:#d7d9dd;padding:11px 13px;border:1px solid #1e2229;letter-spacing:.12em;font:12px 'Share Tech Mono';border-radius:2px}
+main{max-width:760px;margin:auto;padding:20px 18px 110px}.hidden{display:none!important}
+h1{font-size:29px;margin:0 0 20px;text-transform:uppercase}.eyebrow{font:13px 'Share Tech Mono';letter-spacing:.2em;color:#999;margin:16px 0}
+.panel{background:linear-gradient(145deg,#111317,#0d0f12);border:1px solid var(--line);padding:22px;margin:16px 0;position:relative;clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.panel h2{font-size:21px;margin:0 0 10px}.muted{color:var(--muted);line-height:1.6;font-size:14px}.mono{font-family:'Share Tech Mono',monospace;letter-spacing:.12em}
+.logo{font-family:Rajdhani;font-size:100px;font-weight:700;line-height:1;text-align:center;background:repeating-linear-gradient(0deg,#fff 0 2px,#d7d7d7 2px 3px);color:transparent;background-clip:text}
+.zero-word{text-align:center;font:700 58px Rajdhani;letter-spacing:.18em;margin:8px 0}
+.hero{min-height:430px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 0}
+.fieldlabel{display:block;color:#aeb2ba;font:13px 'Share Tech Mono';letter-spacing:.18em;margin:16px 0 9px}
+input,select{width:100%;background:#090b10;color:#f0f2f5;border:1px solid #41454c;padding:16px;border-radius:0;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #59d7f322}
+.btn-light{width:100%;padding:17px 14px;background:repeating-linear-gradient(0deg,#f4f4f4 0 2px,#e8e8e8 2px 3px);color:#08090b;font:700 20px Rajdhani;letter-spacing:.12em;margin-top:14px;clip-path:polygon(0 0,100% 0,100% 80%,97% 100%,0 100%,0 20%,3% 0)}
+.btn-dark{background:#1b2431;border:1px solid #35475d;color:#eaf3ff;padding:13px 16px;border-radius:12px;font-weight:700}
+.btn-danger{background:#35191e;color:#ffb7bf;border:1px solid #6d303d;padding:15px;width:100%;font-weight:700;letter-spacing:.1em}
+.err{color:#ff5369;font-size:13px;margin-top:10px;min-height:18px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#090a0bf2;border-top:1px solid #292c32;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav{background:none;color:#737780;padding:6px 2px;font:12px 'Share Tech Mono';letter-spacing:.1em}.nav b{display:block;font:22px Arial;margin-bottom:5px}.nav.active{color:#f5f5f5}
+.step{border:1px solid #343941;background:#101216;padding:20px;margin:14px 0}.stephead{display:flex;align-items:center;gap:14px}.num{background:#1a1d23;padding:12px 18px;font:700 25px Rajdhani}
+.action{background:repeating-linear-gradient(0deg,#f5f5f5 0 2px,#e6e6e6 2px 3px);color:#070809;text-align:center;padding:15px;font:700 19px Rajdhani;letter-spacing:.1em;margin-top:14px}
+.server{border:1px solid #1c9b61;background:#07150f;padding:20px;color:#9cf2c5}
+.info{border:1px solid #174d70;background:#08121f;padding:18px;color:#8bdfff}
+.switch{width:76px;height:38px;background:#08090b;border:1px solid #454950;position:relative;border-radius:2px;float:right}
+.switch:after{content:'';position:absolute;left:4px;top:4px;width:28px;height:28px;background:#30343b;transition:.2s}
+.switch.on{background:#eee}.switch.on:after{left:42px;background:#111}
+.bigtime{font-size:clamp(30px,8vw,48px);letter-spacing:.02em;margin:15px 0}
+.badge{font:11px 'Share Tech Mono';letter-spacing:.1em;padding:7px 9px;background:#292215;color:#e6c77b}
+.cardrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #3a3d44;margin:16px 0}
+.video iframe{width:100%;height:100%;border:0}
+.adminbg{background:radial-gradient(ellipse at 20% 0,#102b43 0,#0a1020 40%,#080b14 100%);min-height:100vh}
+.adminbrand{text-align:center;padding:25px 0 12px}.adminbrand .kicon{display:inline-grid;place-items:center;width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#51d7ef,#a47aff);color:#07111e;font:700 38px Rajdhani}
+.adminbrand h1{margin:12px 0 0}.admincard{background:#101728;border:1px solid #28384f;border-radius:24px;padding:22px;margin:18px 0}
+.admincard input,.admincard select{border-radius:14px;border-color:#34435a;background:#091020;padding:15px}
+.gradient{background:linear-gradient(100deg,#43d4ef,#a57aff);color:#07111e;border-radius:14px;padding:17px;width:100%;font-weight:800;margin-top:12px}
+.keyitem{background:#0b1423;border:1px solid #293b54;border-radius:17px;padding:16px;margin:14px 0}
+.keyitem .key{font:600 15px 'Share Tech Mono';overflow-wrap:anywhere;margin:12px 0;color:#f4f6fb}
+.keytag{display:inline-block;background:#123143;color:#6de1f5;border:1px solid #24576a;padding:6px 9px;border-radius:9px;font-size:12px;font-weight:700}
+.keyconfig{margin-top:14px;padding-top:12px;border-top:1px solid #293b54}.keyconfig input{margin-top:8px}.keyconfig button{margin-top:8px;padding:10px 12px;background:#173d35;color:#a7f2cf;border-radius:9px;font-weight:700;width:100%}
+.keyactions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.keyactions button{padding:12px;border-radius:12px;background:#1b2b43;color:#eaf2ff;font-weight:700}.keyactions .revoke{background:#391c2a;color:#ffb8c7;border:1px solid #74394b}
+.adminselect{margin:12px 0}.notice{background:#252014;color:#e9dba5;border:1px solid #69572b;border-radius:14px;padding:14px;font-size:13px;line-height:1.7;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1c2635;color:white;padding:12px 18px;border:1px solid #46566c;border-radius:10px;z-index:20;display:none}
+.maintenance-wrap{min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px 90px;max-width:650px;margin:auto}
+.maintenance-logo{font:700 clamp(120px,32vw,190px)/.9 Rajdhani;color:transparent;background:repeating-linear-gradient(0deg,#fff 0 2px,#cdd2da 2px 3px);background-clip:text;text-shadow:0 0 36px #74d8ff22}
+.maintenance-word{font:700 42px Rajdhani;letter-spacing:.25em;margin:18px 0 22px}
+.maintenance-line{width:90px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));margin-bottom:26px}
+.maintenance-wrap h1{font-size:clamp(28px,7vw,40px);margin:0 0 8px}
+.maintenance-wrap h2{font:600 17px 'Share Tech Mono';letter-spacing:.13em;color:var(--cyan);margin:0 0 18px}
+.maintenance-wrap p{color:#969ba5;line-height:1.7;margin:5px 0}
+.maintenance-state{margin-top:30px;padding:12px 16px;border:1px solid #383d47;background:#101318;color:#b3bac4;font:11px 'Share Tech Mono';letter-spacing:.12em}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5b85e;margin-right:8px;box-shadow:0 0 12px #e5b85e}
+.admin-maintenance-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.admin-maintenance-btn{background:#40232a;border:1px solid #8d4351;color:#ffc2ca;padding:12px 14px;border-radius:12px;font-weight:700}
+.admin-maintenance-btn.resume{background:#103b2c;border-color:#247a57;color:#9af0c4}
+@media(min-width:700px){main{padding-top:30px}.hero{min-height:520px}.bottom{max-width:760px;margin:auto;left:50%;transform:translateX(-50%);border-left:1px solid #292c32;border-right:1px solid #292c32}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="top" id="topbar"><div class="brand" id="topTitle">ZERO CLIENT</div><div class="top-actions"><button class="topbtn" onclick="openAdminLogin()">♙ ZERO</button><button class="topbtn" id="langButton" onclick="toggleLang()">◎ <span id="lang">VI</span></button><button class="topbtn" id="noticeButton" onclick="toast('Không có thông báo mới')">♧</button></div></header>
+<main id="client">
+<section id="loginPage">
+ <div class="hero"><div class="logo">Z</div><div class="zero-word">ZERO</div><div class="muted mono" style="font-size:11px;text-align:center">KHÔNG TÀI KHOẢN. KHÔNG MẬT KHẨU. CHỈ KEY CỦA BẠN.</div></div>
+ <label class="fieldlabel">▪ KEY TRUY CẬP</label><input id="accessKey" placeholder="Nhập key truy cập">
+ <button class="btn-light" onclick="unlock()">MỞ KHÓA</button><div id="loginError" class="err"></div>
+ <p class="muted" style="text-align:center">Chưa có key? Liên hệ người đã cấp dịch vụ cho bạn.</p>
+</section>
+<section id="appPage" class="hidden">
+ <div id="homePage" class="tabpage"><h1>TRANG CHỦ</h1><div class="eyebrow">THIẾT LẬP THIẾT BỊ <span style="float:right">2 / 3</span></div>
+  <div class="step"><div class="stephead"><span class="num">1</span><h2>CÀI ĐẶT HAPP</h2></div><p class="muted">Chọn đúng hệ điều hành để tải Happ, sau đó quay lại đây.</p><div class="action" role="link" tabindex="0" onclick="openHappIOS()">⇩ TẢI HAPP CHO IOS</div><div class="action" role="link" tabindex="0" onclick="window.open('https://www.mediafire.com/file/cw1bikz6xwrbfuw/Happ.apk/file','_blank','noopener')">⇩ TẢI HAPP CHO ANDROID</div><p class="mono muted" style="text-align:center;margin-top:22px" onclick="this.textContent='ĐÃ ĐÁNH DẤU HOÀN TẤT'">TÔI ĐÃ CÀI XONG</p></div>
+  <div class="step"><div class="stephead"><span class="num">2</span><h2>THÊM KEY CỦA BẠN</h2></div><p class="muted">Thêm hồ sơ ZERO vào ứng dụng HAPP bằng liên kết riêng được cấp cho key của bạn.</p><button class="btn-light" onclick="openHappProfile()">THÊM VÀO HAPP　↗</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><button class="btn-dark" onclick="copyHappLink()">▢　SAO CHÉP LINK</button><button class="btn-dark" onclick="toggleHappQr()">▦　MÃ QR</button></div><div id="happQrWrap" class="hidden" style="margin-top:16px;text-align:center;background:#fff;padding:16px;color:#111"><div id="happQr" style="display:flex;justify-content:center"></div><p style="color:#333;font-size:12px;margin:10px 0 0">Quét mã bằng thiết bị cần thêm hồ sơ HAPP</p></div><p id="happLinkStatus" class="muted" style="margin-top:12px">Liên kết hồ sơ sẽ được hiển thị khi quản trị viên đã cấp cấu hình cho key này.</p><p class="muted">Nếu HAPP đã cài, nút trên sẽ chuyển sang ứng dụng. Nếu chưa cài, hãy cài ở bước 1.</p></div>
+  <div class="step"><div class="stephead"><span class="num">3</span><h2>BẬT KẾT NỐI</h2></div><p class="muted">1. Trong HAPP, chọn máy chủ ZERO từ subscription vừa nhận.<br><br>2. Bấm nút kết nối và cho phép ứng dụng tạo VPN khi điện thoại hỏi.<br><br>3. Chờ ứng dụng báo đã kết nối rồi mở ứng dụng cần dùng. Giữ VPN bật khi sử dụng.</p><p class="muted">Hoàn tất bước 2 để có hồ sơ VPN.</p></div>
+  <div class="panel"><div class="cardrow"><span class="eyebrow">THỜI GIAN CÒN LẠI</span><span class="badge" id="statusHome">ĐANG SỬ DỤNG</span></div><div class="bigtime" id="timerHome">-- ngày 00:00:00</div><div class="cardrow muted"><span>Hết hạn lúc</span><span id="expiryHome">—</span></div><hr style="border:0;border-top:1px dashed #34383f;margin:18px 0"><div class="mono muted" id="maskedHome">ZERO-••••••••</div></div>
+ </div>
+ <div id="serverPage" class="tabpage hidden"><h1>MÁY CHỦ</h1><div class="eyebrow">MÁY CHỦ <span style="float:right">1 MÁY CHỦ</span></div><div class="info"><b>◇ KẾT NỐI TỰ ĐỘNG</b><p class="muted">Key ZERO của bạn tự động dùng máy chủ bên dưới. Bạn có thể tiếp tục dùng hồ sơ VPN hiện có.</p></div><div class="server panel" style="margin-top:25px"><div class="cardrow"><div><b style="font-size:20px">ZERO Singapore</b><div style="color:#64dba0;margin-top:6px">Máy chủ khả dụng</div></div><span class="badge" style="background:#0e3b27;color:#8df2b9">✓ TỰ ĐỘNG</span></div><div class="panel" style="background:#080b0e;margin:18px 0 0;padding:14px"><span class="mono muted">TÍNH NĂNG TÍCH HỢP:</span><p class="muted">Thông tin tính năng do quản trị viên thiết lập.</p></div></div></div>
+ <div id="guidePage" class="tabpage hidden"><h1>HƯỚNG DẪN</h1><div class="panel"><h2>Hướng dẫn cách sử dụng ZERO Client</h2><p class="muted">Cách setup ZERO Client Antiband</p><div class="video"><iframe src="https://drive.google.com/file/d/19_aU1KikLWCuUBQsZU5ytwIUnWi2mHrb/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div><hr style="border:0;border-top:1px dashed #34383f"><p><b>1. Cài đặt ứng dụng HAPP</b></p><p class="muted">Tải ứng dụng HAPP trên App Store (dành cho iOS) hoặc tải file APK (dành cho Android).</p><p><b>2. Tạo và thêm hồ sơ ZERO Client</b></p><p class="muted">Tại trang Chủ, bấm “TẠO HỒ SƠ VPN”, sau đó bấm “THÊM VÀO HAPP” để tự động cấu hình.</p><p><b>3. Bật kết nối Antiband</b></p><p class="muted">Mở Happ, chọn máy chủ ZERO Client và gạt nút bật kết nối VPN. Giữ VPN bật khi chơi game.</p></div></div>
+ <div id="managePage" class="tabpage hidden"><h1>QUẢN LÝ</h1><div class="panel"><div class="eyebrow">HỒ SƠ THIẾT BỊ</div><h2>CHƯA CÓ THIẾT BỊ</h2><p class="muted">Thêm hồ sơ VPN ở trang chủ để bắt đầu.</p></div><div class="step"><b>▣　HƯỚNG DẪN</b><p class="muted">Cách setup ZERO Client Antiband</p><button class="btn-dark" onclick="showTab('guide')">MỞ HƯỚNG DẪN　›</button></div>
+  <div class="panel"><div class="cardrow"><b>Cho phép kết nối VPN</b><button class="switch" id="vpnSwitch" aria-label="Bật tắt VPN" onclick="toggleVpn()"></button></div><p class="muted">Tắt để ngắt quyền kết nối của tất cả thiết bị dùng key này.</p><label class="fieldlabel">DNS</label><select id="dns"><option>Cloudflare · 1.1.1.1</option><option>Google · 8.8.8.8</option><option>Quad9 · 9.9.9.9</option><option>Mặc định</option></select><p class="muted">Đổi DNS xong, nhập lại hồ sơ VPN để áp dụng.</p></div>
+  <div class="panel"><div class="cardrow"><span class="eyebrow">THỜI GIAN CÒN LẠI</span><span class="badge" id="statusManage">ĐANG SỬ DỤNG</span></div><div class="bigtime" id="timerManage">-- ngày 00:00:00</div><div class="cardrow muted"><span>Hết hạn lúc</span><span id="expiryManage">—</span></div><hr style="border:0;border-top:1px dashed #34383f;margin:18px 0"><div class="mono muted" id="maskedManage">ZERO-••••••••</div></div>
+  <div class="eyebrow">TÀI LIỆU ỨNG DỤNG</div><div class="step"><b>⇩　TẢI HAPP CHO IOS</b><p class="muted">App Store (iOS)</p></div><div class="step"><b>⇩　TẢI HAPP CHO ANDROID</b><p class="muted">APK (Android)</p></div><div class="step"><b>◇　WIREGUARD</b></div><button class="btn-danger" onclick="logoutUser()">⇥　ĐĂNG XUẤT</button>
+ </div>
+ </section>
+</main>
+<nav class="bottom hidden" id="bottomNav"><button class="nav active" data-tab="home" onclick="showTab('home')"><b>⌂</b>TRANG CHỦ</button><button class="nav" data-tab="server" onclick="showTab('server')"><b>▤</b>MÁY CHỦ</button><button class="nav" data-tab="guide" onclick="showTab('guide')"><b>▣</b>HƯỚNG DẪN</button><button class="nav" data-tab="manage" onclick="showTab('manage')"><b>☰</b>QUẢN LÝ</button></nav>
+<div id="adminLogin" class="hidden adminbg"><main><div class="adminbrand"><div class="brand" style="font-size:36px">Z　ZERO</div><div class="mono muted">CONSOLE</div></div><div class="admincard"><div style="font-size:38px">♙</div><div class="eyebrow">▪ ZERO CONSOLE</div><h1>Đăng nhập quản trị</h1><p class="muted">Không gian vận hành ZERO.</p><label class="fieldlabel">Tài khoản</label><input id="adminUser" autocomplete="username"><label class="fieldlabel">Mật khẩu</label><input id="adminPass" type="password" autocomplete="current-password"><button class="gradient" onclick="adminLogin()">ĐĂNG NHẬP　↗</button><div class="err" id="adminError"></div><p class="muted">◇　Dành cho quản trị viên được cấp quyền.</p><button class="btn-dark" onclick="closeAdminLogin()">Quay lại ZERO</button></div></main></div>
+<div id="adminPanel" class="hidden adminbg"><main><div class="adminbrand"><div class="kicon">Z</div><h1>QUẢN LÝ KEY</h1></div>
+ <div class="admincard"><div class="cardrow"><div><h2>Tạo key mới</h2><p class="muted">Chọn thời hạn và tạo key ZERO.</p></div><div class="admin-maintenance-actions"><button class="admin-maintenance-btn" id="maintenanceToggle" onclick="toggleMaintenance()">ĐÓNG TẤT CẢ SERVER ZERO</button><button class="btn-dark" onclick="adminLogout()">Đăng xuất</button></div></div>
+ <label class="fieldlabel">LOẠI KEY</label><select id="keyType"><option>Key ZERO</option></select>
+ <label class="fieldlabel">THỜI HẠN</label><select id="keyDuration"><option value="3600000">1 giờ</option><option value="86400000">1 ngày</option><option value="2592000000">30 ngày</option><option value="31536000000">1 năm</option><option value="0">Vĩnh viễn</option></select>
+ <label class="fieldlabel">GHI CHÚ (KHÔNG BẮT BUỘC)</label><input id="keyNote" placeholder="Tên khách / ghi chú"><button class="gradient" onclick="createKey()">＋ TẠO KEY</button>
+ </div>
+ <div class="admincard"><div class="cardrow"><div><h2>Danh sách key đã tạo</h2><p class="muted">Quản lý, sao chép hoặc thu hồi key đã phát.</p></div><b id="keyCount" style="color:var(--cyan)">0 KEY</b></div><select id="keyFilter" class="adminselect" onchange="renderKeys()"><option value="all">Tất cả hệ thống</option><option value="active">Còn hiệu lực</option><option value="revoked">Đã thu hồi</option><option value="expired">Hết hạn</option></select><button class="btn-dark" onclick="exportJSON()">Xuất JSON</button><div id="keyList"></div></div>
+ </main></div>
+<section id="maintenancePage" class="hidden">
+ <div class="maintenance-wrap">
+  <div class="maintenance-logo">Z</div>
+  <div class="maintenance-word">ZERO</div>
+  <div class="maintenance-line"></div>
+  <h1>ZERO ĐÃ TẠM DỪNG</h1>
+  <h2>ĐANG BẢO TRÌ HỆ THỐNG</h2>
+  <p>Chúng tôi đang tiến hành bảo trì để nâng cấp dịch vụ.</p>
+  <p>Vui lòng quay lại sau. Cảm ơn bạn đã kiên nhẫn!</p>
+  <div class="maintenance-state"><span class="pulse"></span> HỆ THỐNG TẠM THỜI NGOẠI TUYẾN</div>
+ </div>
+</section>
+<div class="toast" id="toast"></div>
+<script>
+const DEMO_USER='ZEROADMIN', DEMO_PASS='Zero@2026!';
+const $=id=>document.getElementById(id);
+let currentKey=null, timerHandle=null, vpnOn=true;
+let maintenanceMode=localStorage.getItem('zero_maintenance_mode')==='on';
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
+function openHappIOS(){
+ const ua=navigator.userAgent||'';
+ const isAppleMobile=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(isAppleMobile){
+  window.location.href='itms-apps://itunes.apple.com/app/id6504287215';
+  setTimeout(()=>{window.location.href='https://apps.apple.com/us/app/happ-proxy-utility/id6504287215'},900);
+ }else{
+  window.open('https://apps.apple.com/us/app/happ-proxy-utility/id6504287215','_blank','noopener');
+ }
+}
+function toggleLang(){ $('lang').textContent=$('lang').textContent==='VI'?'EN':'VI';toast('Bản demo: nội dung hiện đang là tiếng Việt')}
+function openAdminLogin(){
+ $('client').classList.add('hidden');$('bottomNav').classList.add('hidden');$('maintenancePage').classList.add('hidden');
+ $('topbar').classList.add('hidden');$('adminPanel').classList.add('hidden');$('adminLogin').classList.remove('hidden');
+ $('adminError').textContent='';
+}
+function closeAdminLogin(){
+ $('adminLogin').classList.add('hidden');$('topbar').classList.remove('hidden');
+ if(maintenanceMode){showMaintenance();return}
+ $('client').classList.remove('hidden');$('loginPage').classList.remove('hidden');$('appPage').classList.add('hidden');
+}
+function adminLogin(){
+ if($('adminUser').value===DEMO_USER&&$('adminPass').value===DEMO_PASS){
+  $('adminLogin').classList.add('hidden');$('adminPanel').classList.remove('hidden');$('topbar').classList.add('hidden');
+  updateMaintenanceButton();renderKeys();
+ }else $('adminError').textContent='Tài khoản hoặc mật khẩu không đúng.';
+}
+function adminLogout(){
+ $('adminPanel').classList.add('hidden');$('adminPass').value='';$('adminUser').value='';
+ if(maintenanceMode){showMaintenance()}else{$('adminLogin').classList.remove('hidden');$('topbar').classList.add('hidden')}
+}
+function showMaintenance(){
+ $('client').classList.add('hidden');$('bottomNav').classList.add('hidden');
+ $('adminLogin').classList.add('hidden');$('adminPanel').classList.add('hidden');
+ $('maintenancePage').classList.remove('hidden');$('topbar').classList.remove('hidden');
+ $('langButton').classList.add('hidden');$('noticeButton').classList.add('hidden');
+ $('topTitle').textContent='ZERO';
+}
+function showNormalClient(){
+ $('maintenancePage').classList.add('hidden');$('client').classList.remove('hidden');
+ $('topbar').classList.remove('hidden');$('langButton').classList.remove('hidden');$('noticeButton').classList.remove('hidden');
+ $('topTitle').textContent='ZERO CLIENT';
+}
+function updateMaintenanceButton(){
+ const b=$('maintenanceToggle');if(!b)return;
+ if(maintenanceMode){b.textContent='BẬT LẠI ZERO';b.classList.add('resume')}
+ else{b.textContent='ĐÓNG TẤT CẢ SERVER ZERO';b.classList.remove('resume')}
+}
+function toggleMaintenance(){
+ const now=Date.now();
+ if(!maintenanceMode){
+  // Ghi lại đúng thời điểm đóng server; từ thời điểm này mọi hạn dùng được đóng băng.
+  localStorage.setItem('zero_maintenance_started_at',String(now));
+  maintenanceMode=true;
+  localStorage.setItem('zero_maintenance_mode','on');
+  clearInterval(timerHandle);
+  showMaintenance();
+  toast('ZERO đã tạm dừng. Toàn bộ thời hạn key được đóng băng.');
+ }else{
+  const pausedAt=Number(localStorage.getItem('zero_maintenance_started_at')||now);
+  const pausedDuration=Math.max(0,now-pausedAt);
+  // Cộng bù khoảng thời gian bảo trì vào hạn hết hạn của tất cả key đã kích hoạt.
+  const keys=loadKeys();
+  keys.forEach(k=>{if(k.expires)k.expires+=pausedDuration;});
+  saveKeys(keys);
+  localStorage.removeItem('zero_maintenance_started_at');
+  maintenanceMode=false;
+  localStorage.setItem('zero_maintenance_mode','off');
+  if(currentKey)currentKey=keys.find(k=>k.id===currentKey.id)||null;
+  updateMaintenanceButton();
+  $('adminPanel').classList.add('hidden');$('adminLogin').classList.add('hidden');
+  showNormalClient();$('loginPage').classList.remove('hidden');$('appPage').classList.add('hidden');
+  toast('ZERO hoạt động lại. Tất cả key tiếp tục từ thời gian còn lại trước khi tạm dừng.');
+ }
+ updateMaintenanceButton();
+}
+function initMaintenance(){
+ if(maintenanceMode)showMaintenance();
+ else showNormalClient();
+}
+function loadKeys(){
+ try{
+  let a=JSON.parse(localStorage.getItem('zero_demo_keys')||'[]');
+  // Key vĩnh viễn đầu tiên được tích hợp sẵn trong bản HTML demo.
+  const first='ZERO-IPA-XIN-NHAT-VN';
+  if(!a.some(k=>String(k.id).toUpperCase()===first)){
+   a.unshift({id:first,created:Date.now(),expires:null,note:'Key vĩnh viễn đầu tiên',revoked:false,type:'Key ZERO'});
+   localStorage.setItem('zero_demo_keys',JSON.stringify(a));
+  }
+  return a;
+ }catch{
+  const first={id:'ZERO-IPA-XIN-NHAT-VN',created:Date.now(),expires:null,note:'Key vĩnh viễn đầu tiên',revoked:false,type:'Key ZERO'};
+  localStorage.setItem('zero_demo_keys',JSON.stringify([first]));
+  return [first];
+ }
+}
+function saveKeys(a){localStorage.setItem('zero_demo_keys',JSON.stringify(a))}
+function makeKey(){const part=()=>Math.random().toString(36).slice(2,8).toUpperCase();return 'ZERO-'+part()+'-'+part()+'-'+part()}
+function createKey(){let ms=Number($('keyDuration').value),now=Date.now();let a=loadKeys();let k={id:makeKey(),created:now,expires:null,durationMs:ms,note:$('keyNote').value.trim(),revoked:false,type:'Key ZERO'};a.unshift(k);saveKeys(a);$('keyNote').value='';renderKeys();toast('Đã tạo key ZERO')}
+function keyStatus(k){if(k.revoked)return'revoked';const clockNow=maintenanceMode?Number(localStorage.getItem('zero_maintenance_started_at')||Date.now()):Date.now();if(k.expires&&k.expires<=clockNow)return'expired';return'active'}
+function durationText(ms){if(ms===3600000)return'1 giờ';if(ms===86400000)return'1 ngày';if(ms===2592000000)return'30 ngày';if(ms===31536000000)return'1 năm';return'Vĩnh viễn'}
+function renderKeys(){let a=loadKeys(),f=$('keyFilter').value;$('keyCount').textContent=a.length+' KEY';$('keyList').innerHTML='';a.filter(k=>f==='all'||keyStatus(k)===f).forEach(k=>{let d=document.createElement('div');d.className='keyitem';let status=keyStatus(k);d.innerHTML=`<span class="keytag">${k.type}</span><div class="key">${k.id}</div><div class="muted">Tạo lúc: ${new Date(k.created).toLocaleString('vi-VN')}<br>Hết hạn: ${k.durationMs===0?'Vĩnh viễn':k.expires?new Date(k.expires).toLocaleString('vi-VN'):'Bắt đầu khi nhập key lần đầu'}<br>Thời hạn: ${durationText(k.durationMs||0)}<br>Ghi chú: ${escapeHtml(k.note||'—')}<br>Trạng thái: ${status==='active'?'Còn hiệu lực':status==='revoked'?'Đã thu hồi':'Hết hạn'}</div><div class="keyconfig"><label class="fieldlabel">LINK HỒ SƠ HAPP RIÊNG CHO KEY NÀY</label><input id="happLink_${k.id}" placeholder="Dán liên kết happ://crypt5/... tại đây" value="${escapeHtml(k.happLink||'')}"><button onclick="saveHappLink('${k.id}')">LƯU LINK HAPP</button></div><div class="keyactions"><button onclick="copyKey('${k.id}',this)">Sao chép key</button><button class="revoke" onclick="revokeKey('${k.id}')" ${k.revoked?'disabled':''}>${k.revoked?'Đã thu hồi':'Thu hồi / xóa'}</button></div>`;$('keyList').appendChild(d)})}
+function getCurrentHappLink(){
+ if(!currentKey)return '';
+ const keys=loadKeys();const k=keys.find(x=>x.id===currentKey.id);
+ return k&&typeof k.happLink==='string'?k.happLink.trim():'';
+}
+function saveHappLink(id){
+ const field=$('happLink_'+id);if(!field)return;
+ const link=field.value.trim();
+ if(link&&!/^happ:\/\//i.test(link)){toast('Link HAPP cần bắt đầu bằng happ://');return}
+ const keys=loadKeys();const k=keys.find(x=>x.id===id);if(!k)return;
+ k.happLink=link;saveKeys(keys);if(currentKey&&currentKey.id===id)currentKey=k;
+ toast(link?'Đã lưu link HAPP cho key này':'Đã xóa link HAPP của key này');
+}
+function openHappProfile(){
+ const link=getCurrentHappLink();
+ if(!link){toast('Key này chưa được cấp link HAPP. Vui lòng liên hệ quản trị viên.');return}
+ window.location.href=link;
+}
+async function copyHappLink(){
+ const link=getCurrentHappLink();
+ if(!link){toast('Key này chưa có link HAPP để sao chép.');return}
+ let ok=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(link);ok=true}}catch(e){}
+ if(!ok){try{const t=document.createElement('textarea');t.value=link;t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
+ toast(ok?'Đã sao chép link HAPP vào bộ nhớ tạm':'Không sao chép được link. Hãy thử lại.');
+}
+function toggleHappQr(){
+ const link=getCurrentHappLink();if(!link){toast('Key này chưa có link HAPP để tạo mã QR.');return}
+ const wrap=$('happQrWrap');wrap.classList.toggle('hidden');
+ if(!wrap.classList.contains('hidden')){
+  $('happQr').innerHTML='';
+  if(window.QRCode){new QRCode($('happQr'),{text:link,width:220,height:220,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+  else{$('happQr').textContent='Không tải được công cụ tạo QR. Hãy kiểm tra kết nối mạng.'}
+ }
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function copyKey(k,btn){
+ let copied=false;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(k);
+   copied=true;
+  }
+ }catch(e){}
+ if(!copied){
+  try{
+   const field=document.createElement('textarea');
+   field.value=k;
+   field.setAttribute('readonly','');
+   field.style.position='fixed';
+   field.style.opacity='0';
+   field.style.left='-9999px';
+   document.body.appendChild(field);
+   field.select();
+   field.setSelectionRange(0,field.value.length);
+   copied=document.execCommand('copy');
+   field.remove();
+  }catch(e){copied=false;}
+ }
+ if(copied){
+  if(btn){
+   const oldText=btn.textContent;
+   btn.textContent='Đã sao chép';
+   btn.classList.add('copied');
+   setTimeout(()=>{if(btn.isConnected){btn.textContent=oldText;btn.classList.remove('copied');}},2200);
+  }
+  toast('Đã sao chép key vào bộ nhớ tạm');
+ }else{
+  toast('Không sao chép được. Hãy thử lại hoặc chọn và sao chép key thủ công.');
+ }
+}
+function revokeKey(id){let a=loadKeys();let k=a.find(x=>x.id===id);if(k){k.revoked=true;saveKeys(a);renderKeys();toast('Đã thu hồi trong bản demo')}}
+function exportJSON(){let blob=new Blob([JSON.stringify(loadKeys(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zero-keys.json';a.click();URL.revokeObjectURL(a.href)}
+function unlock(){if(maintenanceMode){showMaintenance();return}let value=$('accessKey').value.trim().toUpperCase();let keys=loadKeys();let k=keys.find(x=>x.id===value);if(!k){$('loginError').textContent='KEY SAI, XIN NHẬP LẠI!';return}if(keyStatus(k)!=='active'){$('loginError').textContent=k.revoked?'KEY ĐÃ BỊ THU HỒI!':'KEY ĐÃ HẾT HẠN!';return}if(!k.expires&&k.durationMs){k.expires=Date.now()+k.durationMs;saveKeys(keys)}currentKey=k;$('loginError').textContent='';$('loginPage').classList.add('hidden');$('appPage').classList.remove('hidden');$('bottomNav').classList.remove('hidden');startTimer();showTab('home');$('happLinkStatus').textContent=getCurrentHappLink()?'Đã có link hồ sơ HAPP riêng cho key này.':'Key này chưa được cấp link HAPP. Vui lòng liên hệ quản trị viên.'}
+function logoutUser(){currentKey=null;clearInterval(timerHandle);$('appPage').classList.add('hidden');$('bottomNav').classList.add('hidden');$('loginPage').classList.remove('hidden');$('accessKey').value='';$('loginError').textContent='';showTab('home')}
+function showTab(t){document.querySelectorAll('.tabpage').forEach(x=>x.classList.add('hidden'));$(t+'Page').classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.tab===t))}
+function toggleVpn(){vpnOn=!vpnOn;$('vpnSwitch').classList.toggle('on',vpnOn);toast(vpnOn?'VPN bật':'VPN tắt')}
+function startTimer(){clearInterval(timerHandle);let k=currentKey;function tick(){if(!k||maintenanceMode)return;let left=k.expires?Math.max(0,k.expires-Date.now()):null;let txt=left===null?'VĨNH VIỄN':formatTime(left);['timerHome','timerManage'].forEach(id=>$(id).textContent=txt);['expiryHome','expiryManage'].forEach(id=>$(id).textContent=k.expires?new Date(k.expires).toLocaleString('vi-VN'):'Không giới hạn');['maskedHome','maskedManage'].forEach(id=>$(id).textContent=k.id.slice(0,7)+'-••••••••-'+k.id.slice(-4));if(left===0){$('statusHome').textContent='HẾT HẠN';$('statusManage').textContent='HẾT HẠN';$('timerHome').textContent='ĐÃ HẾT HẠN';$('timerManage').textContent='ĐÃ HẾT HẠN'}}tick();timerHandle=setInterval(tick,1000)}
+function formatTime(ms){let s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;return `${d} ngày ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`}
+initMaintenance();
+</script>
+</body></html>
